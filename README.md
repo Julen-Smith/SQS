@@ -61,7 +61,7 @@ Also the example is setted at the VisibilityTimeout folder.
 ### Hacer un **Long Polling** con el SDK/CLI y ver cómo se comporta frente al Short Polling.
 Short polling
 
-![alt text](explanatory_drawings/shotvslongpollingshort.png)
+![alt text](explanatory_drawings/shortvslongpollingshort.png)
 
 ![alt text](explanatory_drawings/shotvslongpollinglong.png)
 
