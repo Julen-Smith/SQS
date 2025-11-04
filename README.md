@@ -17,7 +17,7 @@
 
 Standard QUEUE
 
-![Captura de pantalla 2025-08-28 a las 15.36.14.png](attachment:5fd032db-47c8-4be6-8f5c-206852a22818:Captura_de_pantalla_2025-08-28_a_las_15.36.14.png)
+![Captura de pantalla 2025-08-28 a las 15.36.14.png](https://www.notion.so/SQS-25b5a78a9a57805a921bf02760d78b4f?source=copy_link#25d5a78a9a57802097dcf4345edcba2e)
 
 FIFO QUEUE
 
