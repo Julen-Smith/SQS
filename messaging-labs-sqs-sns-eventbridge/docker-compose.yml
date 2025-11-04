@@ -1,0 +1,54 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+    ports:
+      - "4566:4566"
+      - "4510-4559:4510-4559"
+    environment:
+      - SERVICES=sqs,sns,lambda,events
+      - DEBUG=1
+      - AWS_DEFAULT_REGION=eu-central-1
+      - LAMBDA_EXECUTOR=docker
+    volumes:
+      - "./.localstack:/var/lib/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+  
+  std_vs_fifo: #servicio que generara pedidos aleatorios cada x en un intervalo de 1 minuto y los enviara a la cola de localstack
+    build: ./SQS/STDvsFIFO
+    environment:
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY_ID=test
+      - AWS_REGION=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - QUEUE_URL=http://localstack:4566/000000000000/lab-standard
+    volumes:
+      - ../common_volume/sqs:/code
+    depends_on:
+      - localstack
+
+  visibility_timeout: 
+    build: ./SQS/VisibilityTimeout
+    environment:
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY_ID=test
+      - AWS_REGION=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - QUEUE_URL=http://localstack:4566/000000000000/lab-standard
+    volumes:
+      - ../common_volume/sqs:/code
+    depends_on:
+      - localstack
+  
+
+  dlq_almost_sounds_cool: 
+    build: ./SQS/DQL_almost_sounds_cool
+    environment:
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY_ID=test
+      - AWS_REGION=test
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - QUEUE_URL=http://localstack:4566/000000000000/lab-standard
+    volumes:
+      - ../common_volume/sqs:/code
+    depends_on:
+      - localstack
