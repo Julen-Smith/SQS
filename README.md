@@ -37,7 +37,7 @@ resp = sqs.create_queue(QueueName="my-fifo-queue.fifo", Attributes={"FifoQueue":
 
 ### Process Happy Pad
 
-![consumption_happy_path.png](consumption_happy_path.png)
+![consumption_happy_path.png](explanatory_drawings/consumption_happy_path.png)
 
 ```python
 #Settings de la cola
@@ -46,11 +46,11 @@ sqs.set_queue_attributes(QueueUrl=QUEUE_URL,Attributes={"VisibilityTimeout": "60
 
 ### Process Visibility Path
 
-![consumption_happy_path.png](explanatory_drawings/consumption_happy_path.png)
+![consumption_happy_path.png](explanatory_drawings/vtimeout.png)
 
 ### Dead Letter Queue path
 
-![alt text](explanatory_drawings/dql.png)
+![alt text](explanatory_drawings/dlq.png)
 
 In the screenshot we can see the example of how Visibility Works
 
